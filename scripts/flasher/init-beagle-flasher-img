@@ -773,6 +773,23 @@ station_prepare_sd_for_tester () {
 	else
 		message="WARN: No ${station_config} — the tester will get 403 from the API" ; broadcast
 	fi
+
+	# 3. allow_anonymous only holds while the device has no account. The card
+	#    serves the panel to whoever opens 192.168.7.2, and one pass through
+	#    the first-run wizard left an administrator in users.json: from then
+	#    on every board tested with this card answered 401 and the tester
+	#    reported "płyta wymaga tokenu". Moved aside, not deleted, like
+	#    BONEIO_RESET_ACCOUNTS does.
+	local station_users="/home/boneio/boneio/users.json"
+	if [ -f "$station_users" ]; then
+		local stamp
+		stamp="$(date +%Y%m%d-%H%M%S)"
+		if mv "$station_users" "${station_users}.reset-${stamp}"; then
+			message="WARN: Panel account found on the station card — moved to users.json.reset-${stamp}" ; broadcast
+		else
+			message="ERROR: Cannot move ${station_users} — the tester will get 401 from the API" ; broadcast
+		fi
+	fi
 }
 
 station_boot_or_shutdown () {

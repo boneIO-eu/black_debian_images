@@ -95,6 +95,8 @@ rm -rf /tmp/*
 rm -rf /var/tmp/*
 # The build board's runtime state, relay polarity flags included.
 rm -f /home/boneio/boneiostate.json
+# Panel accounts: an image must reach every owner at the first-run wizard.
+rm -f /home/boneio/boneio/users.json /home/boneio/boneio/users.json.*
 
 # Drop the build-time sudo rule and expire the shipped password (F-04).
 #

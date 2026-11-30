@@ -1330,6 +1330,10 @@ rm -f /etc/ssh/ssh_host_* /etc/bbb.io/ssh_regenerate
 # administrator's login for every one of those controllers. boneIO draws a
 # new one, bound to the machine-id, on first start.
 rm -f "${BONEIO_HOME}/boneio/jwt_secret" "${BONEIO_HOME}/boneio/.jwt_secret.tmp"
+# Panel accounts, including the copies BONEIO_RESET_ACCOUNTS moves aside. A
+# build board that went through the wizard would hand its administrator to
+# every unit, and a unit with an account never shows its owner the wizard.
+rm -f "${BONEIO_HOME}/boneio/users.json" "${BONEIO_HOME}/boneio/users.json."*
 # The build board's runtime state, its relay polarity flags included. A 1.x
 # board records its MCPs as active-low here; a 0.8 flashed from that image
 # reads the flag back and holds every relay on. Board setup probes the board

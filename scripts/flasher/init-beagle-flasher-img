@@ -938,7 +938,11 @@ read_boneio_txt () {
 	fi
 	for candidate in /boot/firmware/boneio.txt /boot/boneio.txt; do
 		if [ -f "$candidate" ]; then
-			. "$candidate"
+			# Without the CRs: a file saved on Windows made every value end
+			# in \r, so BONEIO_FLASHER_STATION=1 never equalled "1" and the
+			# card flashed and halted without a word about station mode.
+			# eval, not a process substitution: PID 1 may have no /dev/fd.
+			eval "$(tr -d '\r' < "$candidate")"
 			break
 		fi
 	done
